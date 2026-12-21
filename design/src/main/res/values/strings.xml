@@ -227,6 +227,7 @@
     <string name="export_to_clipboard">Export to Clipboard</string>
 
     <string name="clash_meta_for_android">Clash Meta for Android</string>
+    <string name="clash_meta_liquid" translatable="false">Clash Meta Liquid</string>
 
     <string name="document">Document</string>
     <string name="feedback">Feedback</string>
@@ -238,11 +239,12 @@
     <string name="clash_meta_core">Clash Meta Core</string>
     <string name="clash_wiki_url" translatable="false">https://wiki.metacubex.one/</string>
     <string name="meta_github_url" translatable="false">https://github.com/MetaCubeX/ClashMetaForAndroid</string>
+    <string name="clash_meta_liquid_github_url" translatable="false">https://github.com/wangbo-96/ClashMetaForAndroid</string>
     <string name="meta_github_releases_url" translatable="false">https://github.com/MetaCubeX/ClashMetaForAndroid/releases</string>
     <string name="clash_meta_core_url" translatable="false">https://github.com/MetaCubeX/Clash.Meta</string>
 
     <string name="tips_properties"><![CDATA[Accept Only <strong>Clash Config</strong>(including <strong>Proxy</strong>/<strong>Rules</strong>)]]></string>
-    <string name="tips_help"><![CDATA[Clash Meta for Android is a <strong>freeware</strong> and we do <strong>NOT</strong> provide any service for it]]></string>
+    <string name="tips_help"><![CDATA[Clash Meta Liquid (based on Clash Meta for Android) is a <strong>freeware</strong> and we do <strong>NOT</strong> provide any service for it]]></string>
 
     <string name="google_play_url" translatable="false">https://play.google.com/store/apps/details?id=com.github.kr328.clash</string>
 

@@ -11,11 +11,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.github.kr328.clash.BuildConfig
 import com.github.kr328.clash.LogcatService
 import com.github.kr328.clash.common.log.Log
 import com.github.kr328.clash.common.util.redactSensitiveText
 import com.github.kr328.clash.core.Clash
-import com.github.kr328.clash.core.bridge.Bridge
 import com.github.kr328.clash.core.model.Proxy
 import com.github.kr328.clash.core.model.ProxyGroup
 import com.github.kr328.clash.core.model.ProxySort
@@ -135,6 +135,7 @@ class MainTabViewModel(application: Application) : AndroidViewModel(application)
     var settingsState by mutableStateOf(
         SettingsUiState(
             embeddedInMain = true,
+            appVersion = BuildConfig.VERSION_NAME,
             darkMode = uiStore.darkMode,
             vpnEnabled = uiStore.enableVpn,
         )
@@ -176,6 +177,7 @@ class MainTabViewModel(application: Application) : AndroidViewModel(application)
     private var isForeground: Boolean = false
     private var initialBootstrapDone: Boolean = false
     private var checkingUpdate: Boolean = false
+    private var aboutDialogVisible: Boolean = false
     private var retrySilentUpdateOnClashStart: Boolean = false
     private var autoUpdateTriggeredOnce: Boolean = false
     private var trafficTickerJob: Job? = null
@@ -1418,17 +1420,26 @@ class MainTabViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun showAboutDialog(activityContext: Context) {
+        if (aboutDialogVisible) {
+            return
+        }
+        aboutDialogVisible = true
+        // 直接使用编译期注入的版本信息，避免前台主进程误触 Bridge 加载内核库导致弹窗卡顿
+        val version = buildAboutVersionText()
         viewModelScope.launch {
-            val version = queryAppVersionName()
-            activityContext.showLiquidCustomModal(
-                defaultResult = Unit,
-                cancellable = true,
-            ) { backdrop, finish ->
-                AboutDialogSurface(
-                    versionName = version,
-                    onClose = { finish(Unit) },
-                    backdrop = backdrop,
-                )
+            try {
+                activityContext.showLiquidCustomModal(
+                    defaultResult = Unit,
+                    cancellable = true,
+                ) { backdrop, finish ->
+                    AboutDialogSurface(
+                        versionName = version,
+                        onClose = { finish(Unit) },
+                        backdrop = backdrop,
+                    )
+                }
+            } finally {
+                aboutDialogVisible = false
             }
         }
     }
@@ -2003,10 +2014,15 @@ class MainTabViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    private suspend fun queryAppVersionName(): String {
-        return withContext(Dispatchers.IO) {
-            val versionName = appContext.packageManager.getPackageInfo(appContext.packageName, 0).versionName
-            "$versionName\n${Bridge.nativeCoreVersion().replace("_", "-")}"
+    private fun buildAboutVersionText(): String {
+        val appVersion = settingsState.appVersion
+            ?.takeIf { it.isNotBlank() }
+            ?: BuildConfig.VERSION_NAME
+        val coreVersion = BuildConfig.CORE_VERSION
+        return if (coreVersion.isNotBlank()) {
+            "$appVersion\n$coreVersion"
+        } else {
+            appVersion
         }
     }
 

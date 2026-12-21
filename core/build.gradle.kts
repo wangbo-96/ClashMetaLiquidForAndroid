@@ -10,6 +10,7 @@ plugins {
 }
 
 val golangSource = file("src/main/golang/native")
+val coreGitVersion = rootProject.extra["coreGitVersion"] as String
 
 golang {
     sourceSets {
@@ -36,6 +37,7 @@ android {
                     arguments("-DGO_SOURCE:STRING=${golangSource}")
                     arguments("-DGO_OUTPUT:STRING=${GolangPlugin.outputDirOf(project, null, null)}")
                     arguments("-DFLAVOR_NAME:STRING=$name")
+                    arguments("-DGIT_VERSION:STRING=${coreGitVersion}")
                 }
             }
         }

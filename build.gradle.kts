@@ -3,6 +3,8 @@
 import com.android.build.gradle.AppExtension
 import com.android.build.gradle.BaseExtension
 import java.net.URL
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import java.util.*
 
 buildscript {
@@ -20,6 +22,59 @@ buildscript {
         classpath(libs.build.golang)
     }
 }
+
+// 在根工程统一解析内核版本（格式：${branch}_${commit7}_${yyMMdd}），供 app BuildConfig 与 core CMake 共用
+val coreGitVersion: String = run {
+    val coreSubmoduleDir = rootProject.file("core/src/foss/golang/clash")
+    if (!coreSubmoduleDir.isDirectory) {
+        return@run "unknown"
+    }
+
+    val commitHash = runCatching {
+        providers.exec {
+            workingDir = coreSubmoduleDir
+            commandLine("git", "log", "-1", "--format=%H")
+            isIgnoreExitValue = true
+        }.standardOutput.asText.get()
+            .lineSequence()
+            .map { it.trim() }
+            .firstOrNull { it.isNotEmpty() }
+            ?.take(7)
+    }.getOrNull().orEmpty()
+
+    if (commitHash.isEmpty()) {
+        return@run "unknown"
+    }
+
+    val branchLines = runCatching {
+        providers.exec {
+            workingDir = coreSubmoduleDir
+            commandLine("git", "branch", "-r", "--contains", commitHash)
+            isIgnoreExitValue = true
+        }.standardOutput.asText.get()
+            .lineSequence()
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .toList()
+    }.getOrDefault(emptyList())
+
+    // 优先取首个具体远程分支（跳过 HEAD 指针行）；若仅有指针行则提取其指向的目标分支
+    val rawBranch = branchLines.firstOrNull { !it.contains("->") }
+        ?: branchLines.firstOrNull()?.substringAfter("->")?.trim()
+    val branchName = rawBranch
+        ?.removePrefix("origin/")
+        ?.replace(Regex("\\s+"), "")
+        .orEmpty()
+
+    val compileDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyMMdd"))
+    val rawVersion = if (branchName.isNotEmpty()) {
+        "${branchName}_${commitHash}_${compileDate}"
+    } else {
+        "${commitHash}_${compileDate}"
+    }
+    rawVersion.replace(Regex("\\s+"), "")
+}
+extra["coreGitVersion"] = coreGitVersion
 
 subprojects {
     repositories {
@@ -68,6 +123,16 @@ subprojects {
                     "UPDATE_MANIFEST_URL",
                     "\"https://github.com/wangbo-96/ClashMetaForAndroid/releases/latest/download/update.json\""
                 )
+                // 编译期注入内核展示版本号，供“关于”弹窗直接读取，避免主进程误触 Bridge 加载内核库
+                val coreDisplayVersion = coreGitVersion
+                    .replace("_", "-")
+                    .replace("\\", "\\\\")
+                    .replace("\"", "\\\"")
+                buildConfigField(
+                    "String",
+                    "CORE_VERSION",
+                    "\"$coreDisplayVersion\""
+                )
             }
 
             project.name.let { name ->
@@ -78,8 +143,8 @@ subprojects {
             minSdk = 24
             targetSdk = 35
 
-            versionName = "2.11.38.10"
-            versionCode = 211048
+            versionName = "2.11.38.11"
+            versionCode = 211049
 
             if (isApp) {
                 resValue("string", "release_name", "v$versionName")
