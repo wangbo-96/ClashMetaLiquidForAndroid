@@ -239,7 +239,7 @@
     <string name="clash_meta_core">Clash Meta Core</string>
     <string name="clash_wiki_url" translatable="false">https://wiki.metacubex.one/</string>
     <string name="meta_github_url" translatable="false">https://github.com/MetaCubeX/ClashMetaForAndroid</string>
-    <string name="clash_meta_liquid_github_url" translatable="false">https://github.com/wangbo-96/ClashMetaForAndroid</string>
+    <string name="clash_meta_liquid_github_url" translatable="false">https://github.com/wangbo-96/ClashMetaLiquidForAndroid</string>
     <string name="meta_github_releases_url" translatable="false">https://github.com/MetaCubeX/ClashMetaForAndroid/releases</string>
     <string name="clash_meta_core_url" translatable="false">https://github.com/MetaCubeX/Clash.Meta</string>
 

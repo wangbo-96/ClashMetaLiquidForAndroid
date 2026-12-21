@@ -7,7 +7,8 @@
 ### 优化与体验改进
 
 - **“关于”弹窗瞬时弹出优化**：在根构建脚本中通过 `providers.exec` 统一解析内核版本号，编译期注入 `BuildConfig.CORE_VERSION` 并透传至 CMake `GIT_VERSION` 保持同源；前台点击“关于”直接同步读取编译期版本信息并增加防连点重入保护，彻底避免主进程误触 `Bridge` 加载 60 MB 内核库、初始化 Go 运行时及竞争 `cache.db` 文件锁导致的弹窗卡顿与额外内存占用。
-- **帮助页面说明与仓库入口更新**：同步更新 8 种语言的帮助页顶部说明文案（保留 `Clash Meta for Android` 并补充 `Clash Meta Liquid`），并在「源代码」分组首位新增本项目仓库入口（`https://github.com/wangbo-96/ClashMetaForAndroid`）。
+- **帮助页面说明与仓库入口更新**：同步更新 8 种语言的帮助页顶部说明文案（保留 `Clash Meta for Android` 并补充 `Clash Meta Liquid`），并在「源代码」分组首位新增本项目仓库入口（`https://github.com/wangbo-96/ClashMetaLiquidForAndroid`）。
+- **仓库地址同步更新**：将应用内更新清单默认地址、帮助页源码入口、发版脚本默认仓库与文档链接统一更新为新仓库地址 `wangbo-96/ClashMetaLiquidForAndroid`。
 
 ## v2.11.38.10（2026-12-18）
 

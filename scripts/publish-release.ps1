@@ -22,7 +22,7 @@
 param(
     [string]$ReleaseNotes = "",
     [string]$NotesFile = "",
-    [string]$Repo = "wangbo-96/ClashMetaForAndroid",
+    [string]$Repo = "wangbo-96/ClashMetaLiquidForAndroid",
     [string]$Token = "",
     [switch]$SkipBuild,
     [switch]$SkipGeoDownload,

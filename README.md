@@ -57,7 +57,7 @@
   - 下载界面展示实时进度条与取消按钮，完成后强制校验 64 位 SHA-256 指纹。
   - 自动复用本地缓存中已校验通过的同名 APK，避免前往系统设置开启安装权限返回后重复消耗流量。
   - 校验通过后通过 `FileProvider` 安全拉起系统安装器（Android 8.0+ 自动引导开启「允许安装未知应用」权限）。
-- **默认更新清单地址**：`https://github.com/wangbo-96/ClashMetaForAndroid/releases/latest/download/update.json`
+- **默认更新清单地址**：`https://github.com/wangbo-96/ClashMetaLiquidForAndroid/releases/latest/download/update.json`
 
 ### 7. 完整继承上游能力
 
@@ -73,7 +73,7 @@
   - `alpha` 渠道包：`com.github.wangbo96.clash.alpha`
   - 与上游官方包名（`com.github.metacubex.clash.meta`）独立隔离，可并存安装、互不覆盖。
 - **架构支持**：本仓库正式 Release 默认发布 `arm64-v8a` 单架构 APK；源码同时支持编译 `armeabi-v7a`、`x86`、`x86_64`。
-- **下载地址**：前往 [GitHub Releases](https://github.com/wangbo-96/ClashMetaForAndroid/releases) 下载最新 `cmfa-*-arm64-v8a-release.apk`。
+- **下载地址**：前往 [GitHub Releases](https://github.com/wangbo-96/ClashMetaLiquidForAndroid/releases) 下载最新 `cmfa-*-arm64-v8a-release.apk`。
 
 ---
 
@@ -159,7 +159,7 @@
   - `-SkipBuild`：跳过编译，复用已生成的 `arm64-v8a` Release APK（自动校验文件名与当前版本号一致，防止误发旧版本产物）。
   - `-SkipGeoDownload`：编译时跳过 `downloadGeoFiles` 任务。
   - `-Draft`：将 GitHub Release 发布为草稿。
-  - `-Repo <owner/repo>`：覆盖目标发布仓库（默认 `wangbo-96/ClashMetaForAndroid`）。
+  - `-Repo <owner/repo>`：覆盖目标发布仓库（默认 `wangbo-96/ClashMetaLiquidForAndroid`）。
 
 生成的 `update.json` 结构示例：
 
@@ -169,7 +169,7 @@
   "versionName": "2.11.38",
   "releaseNotes": "- 更新说明",
   "apkName": "cmfa-2.11.38-meta-arm64-v8a-release.apk",
-  "apkUrl": "https://github.com/wangbo-96/ClashMetaForAndroid/releases/download/v2.11.38/cmfa-2.11.38-meta-arm64-v8a-release.apk",
+  "apkUrl": "https://github.com/wangbo-96/ClashMetaLiquidForAndroid/releases/download/v2.11.38/cmfa-2.11.38-meta-arm64-v8a-release.apk",
   "apkSize": 25165824,
   "sha256": "<64-char lowercase sha256 hex>"
 }

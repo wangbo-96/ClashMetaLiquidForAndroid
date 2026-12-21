@@ -121,7 +121,7 @@ subprojects {
                 buildConfigField(
                     "String",
                     "UPDATE_MANIFEST_URL",
-                    "\"https://github.com/wangbo-96/ClashMetaForAndroid/releases/latest/download/update.json\""
+                    "\"https://github.com/wangbo-96/ClashMetaLiquidForAndroid/releases/latest/download/update.json\""
                 )
                 // 编译期注入内核展示版本号，供“关于”弹窗直接读取，避免主进程误触 Bridge 加载内核库
                 val coreDisplayVersion = coreGitVersion
