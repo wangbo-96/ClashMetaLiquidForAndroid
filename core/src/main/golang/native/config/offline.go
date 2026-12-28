@@ -931,6 +931,8 @@ func canonicalProxyType(rawType string) string {
 		return "Masque"
 	case "trusttunnel":
 		return "TrustTunnel"
+	case "naive":
+		return "Naive"
 	case "shadowquic":
 		return "ShadowQuic"
 	case "openvpn":

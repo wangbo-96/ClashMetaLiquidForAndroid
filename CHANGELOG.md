@@ -2,6 +2,16 @@
 
 本文档记录 **Clash Meta Liquid** 各正式版本的变更内容。
 
+## v2.11.39（2026-12-28）
+
+### 上游同步与内核升级
+
+- **对齐上游 ClashMetaForAndroid v2.11.39**：
+  - **定时配置更新失败退避重试（上游 #894）**：更新 `ProfileReceiver` 与 `ProfileWorker`，单次定时订阅更新失败（如触发时断网或超时）后不再中断后续计划，而是按 15、30、60... 分钟指数退避自动重试（不超过配置自身更新间隔），待更新成功后自动清零失败计数并恢复正常周期。
+  - **升级 mihomo 内核至 v1.19.36（`d3dadabf`）及 Go 依赖（上游 #892）**：同步更新 `core/src/foss/golang/clash` 子模块与 `go.mod` / `go.sum`，纳入 Naive 出站/入站/UoT、Sudoku v2（tsudoku）、Tailscale `advertise-tags`、Linux/Android 双栈下 `UID`/`PROCESS-NAME` 分流漏匹配 IPv4 修复，以及旧版 SS 与 Trojan WS 分享链接解析修复等内核更新。
+- **离线模式协议映射同步**：在 `core/src/main/golang/native/config/offline.go` 中补齐新版内核新增的 `Naive` 协议名称规范化映射，使离线节点浏览与运行态展示保持一致。
+- **版本升级**：应用 `versionName` 对齐至 `2.11.39`，`versionCode` 顺延递增至 `211050`（高于 `2.11.38.11` 的 `211049`），确保旧版本可正常覆盖安装并被应用内检查更新正确识别。
+
 ## v2.11.38.11（2026-12-21）
 
 ### 优化与体验改进
